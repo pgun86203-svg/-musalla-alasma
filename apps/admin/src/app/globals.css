@@ -1,0 +1,21 @@
+@import "tailwindcss";
+
+:root {
+  --brand-primary: #164b8a;
+  --brand-primary-dark: #0f3564;
+  --brand-accent: #2c74b3;
+  --surface-bg: #f6f8fc;
+}
+
+html {
+  direction: rtl;
+}
+
+body {
+  background-color: var(--surface-bg);
+  color: #0f172a;
+  font-family:
+    "IBM Plex Sans Arabic", "Cairo", "Tajawal", "Segoe UI", Tahoma, Arial,
+    sans-serif;
+  -webkit-font-smoothing: antialiased;
+}

@@ -1,0 +1,36 @@
+# Dependencies
+node_modules/
+.pnp
+.pnp.js
+
+# Next.js
+apps/admin/.next/
+apps/admin/out/
+apps/admin/build/
+apps/admin/next-env.d.ts
+*.tsbuildinfo
+
+# Flutter / Dart
+apps/mobile/.dart_tool/
+apps/mobile/.packages
+apps/mobile/build/
+apps/mobile/.flutter-plugins
+apps/mobile/.flutter-plugins-dependencies
+
+# Environment & Secrets (NEVER commit real secrets)
+.env
+.env.local
+.env.*.local
+apps/admin/.env
+apps/admin/.env.local
+apps/mobile/.env
+supabase/.env
+supabase/.temp/
+supabase/.branches/
+
+# Logs & OS
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+coverage/

@@ -1,0 +1,71 @@
+name: Musalla Al-Asma CI (Phase 1 & Phase 2 Verification)
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  admin-verify:
+    name: Admin Dashboard (Next.js)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/admin
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: apps/admin/package-lock.json
+      - name: Install dependencies
+        run: npm ci
+      - name: Typecheck
+        run: npm run typecheck
+      - name: Lint
+        run: npm run lint
+      - name: Unit tests (Vitest)
+        run: npm test
+      - name: Security invariant tests (Node)
+        run: node --test tests/security-invariants.test.mjs tests/phase2-invariants.test.mjs tests/phase2-hardening-invariants.test.mjs
+      - name: Production build
+        run: npm run build
+
+  flutter-verify:
+    name: Mobile App (Flutter)
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: apps/mobile
+    steps:
+      - uses: actions/checkout@v4
+      - uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+      - name: Print Flutter & Dart versions
+        run: flutter --version
+      - name: Check whether pubspec.lock is tracked in repository
+        id: check-lockfile
+        run: |
+          if [ -f pubspec.lock ]; then
+            echo "missing=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "missing=true" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Resolve dependencies
+        run: flutter pub get
+      - name: Upload generated pubspec.lock artifact (when absent from repo)
+        if: steps.check-lockfile.outputs.missing == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: flutter-pubspec-lock
+          path: apps/mobile/pubspec.lock
+          if-no-files-found: error
+      - name: Static analysis
+        run: flutter analyze --fatal-infos
+      - name: Run Flutter tests
+        run: flutter test --reporter expanded
