@@ -14,7 +14,7 @@ class AuthRepository {
     final client = _client;
     if (client == null) {
       throw StateError(
-        'لم يتم تهيئة اتصال Supabase بعد. تأكد من تمرير SUPABASE_URL و SUPABASE_ANON_KEY.',
+        'لم يتم تهيئة اتصال Supabase بعد. تأكد من تمرير SUPABASE_URL و SUPABASE_PUBLISHABLE_KEY.',
       );
     }
     return client;

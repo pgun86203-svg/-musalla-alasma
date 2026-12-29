@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Replaceable brand logo placeholder until the official logo asset is supplied
 /// (see docs/OPEN_DECISIONS.md OD-003).

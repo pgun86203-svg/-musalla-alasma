@@ -93,3 +93,20 @@ test("Flutter GoRouter implements auth & account-status redirect guard via AuthP
   assert.ok(policy.includes("if (isLoading)"));
   assert.ok(policy.includes("evaluateGate"));
 });
+
+test("Mobile app uses standalone material_ui, GlobalMaterialLocalizations.delegates, and Supabase publishableKey", () => {
+  const pubspec = readRepoFile("apps/mobile/pubspec.yaml");
+  assert.ok(pubspec.includes("material_ui:"));
+  assert.ok(!pubspec.includes("cupertino_ui:"));
+
+  const appDart = readRepoFile("apps/mobile/lib/app/app.dart");
+  assert.ok(appDart.includes("package:material_ui/material_ui.dart"));
+  assert.ok(appDart.includes("GlobalMaterialLocalizations.delegates"));
+  assert.ok(appDart.includes("Locale('ar')"));
+  assert.ok(!appDart.includes("package:flutter/material.dart"));
+  assert.ok(!appDart.includes("flutter_localizations"));
+
+  const mainDart = readRepoFile("apps/mobile/lib/main.dart");
+  assert.ok(mainDart.includes("publishableKey:"));
+  assert.ok(!mainDart.includes("anonKey:"));
+});
